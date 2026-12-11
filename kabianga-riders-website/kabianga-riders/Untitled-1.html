@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUNXIOUS OS 2.0</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    overflow: hidden;
+    background: #020611;
+    color: white;
+}
+
+#desktop {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    background:
+    linear-gradient(135deg, #020617aa, #003b55aa),
+    url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1920")
+    center/cover;
+}
+
+#icons {
+    display: flex;
+    flex-direction: column;
+    width: 90px;
+    padding: 15px;
+    gap: 15px;
+}
+
+.icon {
+    text-align: center;
+    padding: 10px 5px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.icon:hover {
+    background: #ffffff33;
+}
+
+.icon span {
+    font-size: 35px;
+}
+
+.icon p {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* TASKBAR */
+
+#taskbar {
+    position: absolute;
+    bottom: 0;
+    height: 52px;
+    width: 100%;
+    background: #061323ed;
+    border-top: 1px solid #00d9ff;
+    display: flex;
+    align-items: center;
+    padding: 5px 12px;
+    gap: 15px;
+    z-index: 1000;
+}
+
+#startBtn {
+    background: #007ca5;
+    border: none;
+    padding: 8px 15px;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    border-radius: 7px;
+}
+
+#clock {
+    margin-left: auto;
+    color: #00eaff;
+    font-size: 13px;
+}
+
+/* START MENU */
+
+#startMenu {
+    display: none;
+    position: absolute;
+    bottom: 58px;
+    left: 10px;
+    width: 260px;
+    padding: 20px;
+    background: #091b2b;
+    border: 1px solid #00eaff;
+    border-radius: 12px;
+    z-index: 1100;
+    box-shadow: 0 0 25px #00aaff66;
+}
+
+#startMenu h2 {
+    color: #00eaff;
+    margin-bottom: 15px;
+}
+
+.menuItem {
+    padding: 12px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.menuItem:hover {
+    background: #007ca5;
+}
+
+/* WINDOWS */
+
+.window {
+    display: none;
+    position: absolute;
+    top: 12%;
+    left: 25%;
+    width: 480px;
+    max-width: 95vw;
+    max-height: 75vh;
+    background: #101d2c;
+    border: 1px solid #00d9ff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 30px #00d9ff55;
+    z-index: 20;
+}
+
+.titlebar {
+    height: 42px;
+    background: #061323;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    color: #00eaff;
+    cursor: move;
+    font-weight: bold;
+}
+
+.titlebar button {
+    background: #e63946;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.content {
+    padding: 18px;
+    overflow: auto;
+    max-height: 65vh;
+    line-height: 1.8;
+}
+
+input, textarea {
+    padding: 10px;
+    border: 1px solid #00a9c9;
+    background: #030b16;
+    color: #00ffae;
+    border-radius: 5px;
+}
+
+textarea {
+    width: 100%;
+    height: 250px;
+    resize: vertical;
+}
+
+.action {
+    padding: 9px 15px;
+    background: #007da5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.action:hover {
+    background: #00a9d4;
+}
+
+/* CALCULATOR */
+
+#calcScreen {
+    width: 100%;
+    text-align: right;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.calcGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.calcGrid button {
+    height: 48px;
+    background: #20394d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.calcGrid button:hover {
+    background: #008eb8;
+}
+
+/* TERMINAL */
+
+#terminal {
+    background: black;
+}
+
+#terminalOutput {
+    color: #00ff55;
+    font-family: monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.terminalInput {
+    display: flex;
+    gap: 8px;
+    color: #00ff55;
+    margin-top: 10px;
+}
+
+.terminalInput input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: monospace;
+}
+
+/* SHUTDOWN */
+
+#shutdown {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    background: #020611;
+    color: #00eaff;
+    text-align: center;
+    padding-top: 20%;
+}
+
+#shutdown button {
+    margin-top: 25px;
+    padding: 12px 25px;
+    background: #007da5;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+/* FILES */
+
+.fileItem {
+    padding: 10px;
+    border-bottom: 1px solid #345;
+    cursor: pointer;
+}
+
+.fileItem:hover {
+    background: #153b55;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+    .window {
+        left: 2.5%;
+        top: 8%;
+        width: 95%;
+    }
+
+    #icons {
+        gap: 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="desktop">
+
+    <!-- DESKTOP ICONS -->
+
+    <div id="icons">
+
+        <div class="icon" onclick="openApp('pc')">
+            <span>💻</span>
+            <p>This PC</p>
+        </div>
+
+        <div class="icon" onclick="openApp('files')">
+            <span>📁</span>
+            <p>Files</p>
+        </div>
+
+        <div class="icon" onclick="openApp('browser')">
+            <span>🌐</span>
+            <p>Browser</p>
+        </div>
+
+        <div class="icon" onclick="openApp('calculator')">
+            <span>🧮</span>
+            <p>Calculator</p>
+        </div>
+
+        <div class="icon" onclick="openApp('notepad')">
+            <span>📝</span>
+            <p>Notepad</p>
+        </div>
+
+        <div class="icon" onclick="openApp('terminal')">
+            <span>⌨️</span>
+            <p>Terminal</p>
+        </div>
+
+    </div>
+
+    <!-- THIS PC -->
+
+    <div class="window" id="pc">
+        <div class="titlebar">
+            THIS PC
+            <button onclick="closeApp('pc')">X</button>
+        </div>
+
+        <div class="content">
+            <h2>⚡ NUNXIOUS OS 2.0</h2>
+            <p>System: NUNXIOUS Virtual OS</p>
+            <p>Version: 2.0</p>
+            <p>Architecture: Browser-based</p>
+            <p>Processor: Virtual CPU</p>
+            <p>Status: Operational</p>
+        </div>
+    </div>
+
+    <!-- FILE MANAGER -->
+
+    <div class="window" id="files">
+        <div class="titlebar">
+            FILE MANAGER
+            <button onclick="closeApp('files')">X</button>
+        </div>
+
+        <div class="content">
+            <h3>📁 MY COMPUTER</h3>
+            <div class="fileItem">📂 Documents</div>
+            <div class="fileItem">📂 Downloads</div>
+            <div class="fileItem">📂 Pictures</div>
+            <div class="fileItem">📂 Music</div>
+            <div class="fileItem">📂 Videos</div>
+
+            <br>
+            <input type="file" id="fileUpload" multiple>
+            <p id="fileStatus">Select files to upload into this session.</p>
+        </div>
+    </div>
+
+    <!-- BROWSER -->
+
+    <div class="window" id="browser">
+        <div class="titlebar">
+            NUNXIOUS BROWSER
+            <button onclick="closeApp('browser')">X</button>
+        </div>
+
+        <div class="content">
+            <h3>🌐 WEB BROWSER</h3>
+            <br>
+            <input id="url" style="width:75%"
+            placeholder="Enter website address">
+
+            <button class="action" onclick="browse()">GO</button>
+
+            <p id="browserStatus">Ready to browse.</p>
+        </div>
+    </div>
+
+    <!-- CALCULATOR -->
+
+    <div class="window" id="calculator">
+        <div class="titlebar">
+            CALCULATOR
+            <button onclick="closeApp('calculator')">X</button>
+        </div>
+
+        <div class="content">
+
+            <input id="calcScreen" value="0" readonly>
+
+            <div class="calcGrid">
+
+                <button onclick="calcClear()">AC</button>
+                <button onclick="calcDelete()">DEL</button>
+                <button onclick="calcAdd('%')">%</button>
+                <button onclick="calcAdd('/')">÷</button>
+
+                <button onclick="calcAdd('7')">7</button>
+                <button onclick="calcAdd('8')">8</button>
+                <button onclick="calcAdd('9')">9</button>
+                <button onclick="calcAdd('*')">×</button>
+
+                <button onclick="calcAdd('4')">4</button>
+                <button onclick="calcAdd('5')">5</button>
+                <button onclick="calcAdd('6')">6</button>
+                <button onclick="calcAdd('-')">−</button>
+
+                <button onclick="calcAdd('1')">1</button>
+                <button onclick="calcAdd('2')">2</button>
+                <button onclick="calcAdd('3')">3</button>
+                <button onclick="calcAdd('+')">+</button>
+
+                <button onclick="calcAdd('0')">0</button>
+                <button onclick="calcAdd('.')">.</button>
+                <button onclick="calcClear()">C</button>
+                <button onclick="calcResult()">=</button>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTEPAD -->
+
+    <div class="window" id="notepad">
+        <div class="titlebar">
+            NOTEPAD
+            <button onclick="closeApp('notepad')">X</button>
+        </div>
+
+        <div class="content">
+            <textarea id="notes"
+            placeholder="Start typing your notes..."></textarea>
+
+            <br><br>
+
+            <button class="action" onclick="saveNotes()">SAVE</button>
+            <button class="action" onclick="downloadNotes()">DOWNLOAD</button>
+        </div>
+    </div>
+
+    <!-- TERMINAL -->
+
+    <div class="window" id="terminal">
+        <div class="titlebar">
+            NUNXIOUS TERMINAL
+            <button onclick="closeApp('terminal')">X</button>
+        </div>
+
+        <div class="content">
+
+            <div id="terminalOutput">NUNXIOUS OS TERMINAL
+Type help to view commands.
+--------------------------------
+</div>
+
+            <div class="terminalInput">
+                <span>root@nunxious:~$</span>
+                <input id="terminalCommand"
+                autocomplete="off">
+            </div>
+
+        </div>
+    </div>
+
+    <!-- START MENU -->
+
+    <div id="startMenu">
+
+        <h2>⚡ NUNXIOUS OS</h2>
+
+        <div class="menuItem" onclick="openApp('pc')">💻 This PC</div>
+        <div class="menuItem" onclick="openApp('files')">📁 File Manager</div>
+        <div class="menuItem" onclick="openApp('browser')">🌐 Browser</div>
+        <div class="menuItem" onclick="openApp('calculator')">🧮 Calculator</div>
+        <div class="menuItem" onclick="openApp('notepad')">📝 Notepad</div>
+        <div class="menuItem" onclick="openApp('terminal')">⌨️ Terminal</div>
+
+        <hr>
+
+        <div class="menuItem" onclick="restartOS()">🔄 Restart</div>
+        <div class="menuItem" onclick="shutdownOS()">⏻ Shutdown</div>
+
+    </div>
+
+    <!-- TASKBAR -->
+
+    <div id="taskbar">
+
+        <button id="startBtn" onclick="toggleStart()">⊞</button>
+
+        <button onclick="openApp('files')">📁</button>
+        <button onclick="openApp('browser')">🌐</button>
+        <button onclick="openApp('terminal')">💻</button>
+
+        <div id="clock"></div>
+
+    </div>
+
+</div>
+
+<!-- SHUTDOWN SCREEN -->
+
+<div id="shutdown">
+
+    <h1>⚡ NUNXIOUS OS</h1>
+    <p>System has been shut down.</p>
+
+    <button onclick="startOS()">START SYSTEM</button>
+
+</div>
+
+<script>
+
+// ===============================
+// APPLICATION MANAGEMENT
+// ===============================
+
+let topZ = 20;
+
+function openApp(id) {
+
+    document.getElementById("startMenu").style.display = "none";
+
+    const app = document.getElementById(id);
+
+    app.style.display = "block";
+    app.style.zIndex = ++topZ;
+}
+
+function closeApp(id) {
+    document.getElementById(id).style.display = "none";
+}
+
+function toggleStart() {
+
+    const menu = document.getElementById("startMenu");
+
+    menu.style.display =
+        menu.style.display === "block" ? "none" : "block";
+}
+
+// ===============================
+// CLOCK
+// ===============================
+
+function updateClock() {
+
+    const now = new Date();
+
+    document.getElementById("clock").textContent =
+        now.toLocaleDateString() + " | " +
+        now.toLocaleTimeString();
+
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+// ===============================
+// BROWSER
+// ===============================
+
+function browse() {
+
+    let address = document.getElementById("url").value.trim();
+
+    if (!address) return;
+
+    if (!/^https?:\/\//i.test(address)) {
+        address = "https://" + address;
+    }
+
+    try {
+
+        const parsed = new URL(address);
+
+        if (!["http:", "https:"].includes(parsed.protocol)) {
+            throw new Error();
+        }
+
+        window.open(parsed.href, "_blank", "noopener");
+
+        document.getElementById("browserStatus").textContent =
+            "Opening " + parsed.hostname;
+
+    } catch {
+
+        document.getElementById("browserStatus").textContent =
+            "Invalid address.";
+
+    }
+}
+
+// ===============================
+// CALCULATOR
+// ===============================
+
+let calcExpression = "";
+
+function calcAdd(value) {
+
+    if (calcExpression === "Error") {
+        calcExpression = "";
+    }
+
+    calcExpression += value;
+
+    document.getElementById("calcScreen").value =
+        calcExpression;
+}
+
+function calcClear() {
+
+    calcExpression = "";
+
+    document.getElementById("calcScreen").value = "0";
+}
+
+function calcDelete() {
+
+    calcExpression = calcExpression.slice(0, -1);
+
+    document.getElementById("calcScreen").value =
+        calcExpression || "0";
+}
+
+function calcResult() {
+
+    try {
+
+        if (!/^[0-9+\-*/.%() ]+$/.test(calcExpression)) {
+            throw new Error();
+        }
+
+        const result = Function(
+            '"use strict";return (' + calcExpression + ')'
+        )();
+
+        if (!Number.isFinite(result)) throw new Error();
+
+        calcExpression = String(result);
+
+        document.getElementById("calcScreen").value =
+            calcExpression;
+
+    } catch {
+
+        calcExpression = "";
+
+        document.getElementById("calcScreen").value = "Error";
+
+    }
+}
+
+// ===============================
+// NOTEPAD
+// ===============================
+
+const notes = document.getElementById("notes");
+
+notes.value = localStorage.getItem("nunxiousNotes") || "";
+
+function saveNotes() {
+
+    localStorage.setItem("nunxiousNotes", notes.value);
+
+    alert("Notes saved successfully!");
+}
+
+function downloadNotes() {
+
+    const blob = new Blob([notes.value], {
+        type: "text/plain"
+    });
+
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+    link.download = "nunxious-notes.txt";
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+}
+
+// ===============================
+// FILE MANAGER
+// ===============================
+
+document.getElementById("fileUpload").addEventListener(
+    "change", function() {
+
+        const files = Array.from(this.files);
+
+        document.getElementById("fileStatus").textContent =
+            files.length
+            ? files.map(file => file.name).join(", ")
+            : "No files selected.";
+
+    }
+);
+
+// ===============================
+// TERMINAL
+// ===============================
+
+const terminalInput =
+    document.getElementById("terminalCommand");
+
+const terminalOutput =
+    document.getElementById("terminalOutput");
+
+function printTerminal(text) {
+
+    const line = document.createElement("div");
+    line.textContent = text;
+
+    terminalOutput.appendChild(line);
+
+}
+
+terminalInput.addEventListener("keydown", function(event) {
+
+    if (event.key !== "Enter") return;
+
+    const original = terminalInput.value.trim();
+    const command = original.toLowerCase();
+
+    printTerminal("root@nunxious:~$ " + original);
+
+    switch(command) {
+
+        case "help":
+
+            printTerminal(
+                "COMMANDS:\n" +
+                "help - Show commands\n" +
+                "date - Current date\n" +
+                "time - Current time\n" +
+                "whoami - Current user\n" +
+                "about - System information\n" +
+                "clear - Clear terminal\n" +
+                "matrix - Matrix animation\n" +
+                "calculator - Open calculator\n" +
+                "files - Open file manager\n" +
+                "notepad - Open notepad\n" +
+                "pc - Open This PC"
+            );
+
+            break;
+
+        case "date":
+            printTerminal(new Date().toDateString());
+            break;
+
+        case "time":
+            printTerminal(new Date().toLocaleTimeString());
+            break;
+
+        case "whoami":
+            printTerminal("user");
+            break;
+
+        case "about":
+            printTerminal("NUNXIOUS OS 2.0 | Virtual Desktop Environment");
+            break;
+
+        case "clear":
+            terminalOutput.innerHTML = "";
+            break;
+
+        case "matrix":
+            printTerminal(
+                "010101 101010 111000\n" +
+                "110101 010101 101010\n" +
+                "MATRIX SIMULATION ACTIVE"
+            );
+            break;
+
+        case "calculator":
+            openApp("calculator");
+            break;
+
+        case "files":
+            openApp("files");
+            break;
+
+        case "notepad":
+            openApp("notepad");
+            break;
+
+        case "pc":
+            openApp("pc");
+            break;
+
+        case "":
+            break;
+
+        default:
+            printTerminal("Command not found: " + original);
+
+    }
+
+    terminalInput.value = "";
+
+    terminalOutput.scrollTop = terminalOutput.scrollHeight;
+
+});
+
+// ===============================
+// RESTART
+// ===============================
+
+function restartOS() {
+
+    document.querySelectorAll(".window").forEach(app => {
+        app.style.display = "none";
+    });
+
+    document.getElementById("startMenu").style.display = "none";
+
+    alert("NUNXIOUS OS restarted!");
+
+}
+
+// ===============================
+// SHUTDOWN
+// ===============================
+
+function shutdownOS() {
+
+    document.getElementById("desktop").style.display = "none";
+
+    document.getElementById("shutdown").style.display = "block";
+
+}
+
+function startOS() {
+
+    document.getElementById("shutdown").style.display = "none";
+
+    document.getElementById("desktop").style.display = "block";
+
+}
+
+// ===============================
+// DRAGGABLE WINDOWS
+// ===============================
+
+document.querySelectorAll(".window").forEach(win => {
+
+    const bar = win.querySelector(".titlebar");
+
+    let dragging = false;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    bar.addEventListener("pointerdown", function(event) {
+
+        if (event.target.tagName === "BUTTON") return;
+
+        dragging = true;
+
+        const rect = win.getBoundingClientRect();
+
+        offsetX = event.clientX - rect.left;
+        offsetY = event.clientY - rect.top;
+
+        win.style.zIndex = ++topZ;
+
+        bar.setPointerCapture(event.pointerId);
+
+    });
+
+    bar.addEventListener("pointermove", function(event) {
+
+        if (!dragging) return;
+
+        const maxX = window.innerWidth - win.offsetWidth;
+        const maxY = window.innerHeight - 52;
+
+        const x = Math.max(0, Math.min(
+            event.clientX - offsetX, maxX
+        ));
+
+        const y = Math.max(0, Math.min(
+            event.clientY - offsetY, maxY
+        ));
+
+        win.style.left = x + "px";
+        win.style.top = y + "px";
+
+    });
+
+    bar.addEventListener("pointerup", function() {
+        dragging = false;
+    });
+
+});
+
+</script>
+
+</body>
+</html>
